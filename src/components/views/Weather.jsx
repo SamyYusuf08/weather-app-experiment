@@ -1,7 +1,5 @@
 // src/components/Weather.jsx
 
-// src/components/Weather.jsx
-
 import "@/styles/app.css";
 import City from "../City";
 
