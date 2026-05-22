@@ -15,7 +15,6 @@ function App() {
   const { cities, addCity, removeCity } = useCities();
   const { getWeather, error } = useWeather(addCity);
 
-  // const { language, setLanguage, texts } = useLanguage();
   const { language, setLanguage } = useLanguage();
 
   return (

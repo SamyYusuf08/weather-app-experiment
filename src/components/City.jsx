@@ -7,7 +7,6 @@ import cloud from "@/assets/cloud-regular.svg";
 import cloudsun from "@/assets/cloud-sun-solid.svg";
 
 function City({ city, removeCity, texts }) {
-  // const weatherIcon = city.temp > 20 ? sun : city.temp < 12 ? cloud : null;
   const weatherIcon = city.temp > 20 ? sun : city.temp < 12 ? cloud : cloudsun;
   return (
     <div className="city-block">
@@ -35,12 +34,3 @@ function City({ city, removeCity, texts }) {
 }
 
 export default City;
-
-//   const iconMap = {
-//     Clear: sun,
-//     Clouds: cloud,
-//     Rain: rain,
-//     Drizzle: rain,
-//     Snow: snow,
-//   };
-//   const weatherIcon = iconMap[city.weatherMain];

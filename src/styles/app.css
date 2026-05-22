@@ -90,16 +90,12 @@
   transform: scale(1.05);
 }
 
-/* src/styles/app.css */
-
-/* контейнер для скролла */
 .cities-container {
-  max-height: 360px; /* 3 карточки по 90px каждая */
+  max-height: 360px;
   overflow-y: auto;
-  padding-right: 5px; /* чтобы скролл не перекрывал текст */
+  padding-right: 5px;
 }
 
-/* кастомный скролл (опционально) */
 .cities-container::-webkit-scrollbar {
   width: 6px;
 }

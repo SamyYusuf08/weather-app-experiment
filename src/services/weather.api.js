@@ -12,5 +12,3 @@ export const fetchWeather = async (city) => {
 
   return res.data;
 };
-
-// "https://api.openweathermap.org/data/2.5/weather?q=moscow&appid=ec5e9c4dbae80266785af51698f331fb&units=metric"

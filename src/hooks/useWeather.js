@@ -26,9 +26,8 @@ function useWeather(addCity) {
     try {
       const data = await fetchWeather(cityTrim);
 
-      // name: city.charAt(0).toUpperCase() + city.slice(1).toLowerCase(),
       addCity({
-        name: capitalize(cityTrim), // автоматически Capitalize
+        name: capitalize(cityTrim),
         temp: data.main.temp,
         feels: data.main.feels_like,
       });
