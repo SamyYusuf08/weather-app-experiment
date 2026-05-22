@@ -1,0 +1,25 @@
+/* language */
+
+.language-switcher {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+}
+
+.language-switcher button {
+  background: transparent;
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 5px 10px;
+  margin-left: 5px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.language-switcher button.active {
+  background-color: #ffc107;
+  color: #000;
+  border-color: #ffc107;
+}
