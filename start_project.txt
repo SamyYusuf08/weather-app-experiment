@@ -1,0 +1,91 @@
+Рекомендуемая структура проекта (weather app)
+src/
+  assets/
+  components/
+  pages/
+  services/
+  hooks/
+  utils/
+  styles/
+
+src/
+  components/
+    Header/
+      Header.jsx
+    WeatherCard/
+      WeatherCard.jsx
+
+  pages/
+    Home.jsx
+
+  services/
+    weather.api.js
+
+  utils/
+    formatDate.js
+
+  App.jsx
+  main.jsx
+  
+
+1. install: npm create vite@latest weather-app
+
+Дальше выбери:
+
+Framework: React
+Variant: JavaScript или TypeScript (лучше TypeScript, но можно JS)
+
+create-vite@9.0.7 Ok to proceed? (y) 
+
+2. path — настроить: vite.config.js
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import path from 'path'
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
+})
+
+if "path not found" -> npm install path
+
+
+
+3. create in rooot (in project_folder): jsconfig.json
+
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
+  }
+}
+
+or that variant, I did it Vue.js projects : 
+  {
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist"]
+  }
+
+4.work with API: npm install axios
+
+naming for API files
+// src/services/weather.service.js
+// auth.service.js
+// user.service.js
+
+// src/services/weather.api.js
+// weather.service.js
+// weather.hook.js
+// weather.types.js
+// weather.utils.js

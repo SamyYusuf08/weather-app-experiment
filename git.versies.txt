@@ -1,0 +1,124 @@
+🧱 ШАГ 0 — Проверка (обязательно)
+    cd weather-app
+    git status
+
+
+Если Git ещё не инициализирован:
+    git init
+    git add .
+    git commit -m "initial commit"
+    // git commit -m "initial experimental version"
+    // git commit -m "initial clean version"
+
+    git branch experiment
+
+🌿 ШАГ 1 — Создаём ветку для экспериментов
+    git branch experiment
+    git checkout -b main
+    git branch //(for_checkout) -> 
+            main
+            experiment
+
+
+
+📁 ШАГ 2 — создаём worktree для ЧИСТОЙ версии (prod)
+
+👉 это будет твоя папка для build + deploy
+    git worktree add ../weather-app project-main
+⚠️ Если у тебя нет отдельной ветки project-main, используем main:
+    git worktree add ../weather-app-main main
+
+
+📁 ШАГ 3 — создаём worktree для ЭКСПЕРИМЕНТОВ
+    git worktree add ../weather-app-experiment experiment
+
+
+
+📂 Теперь структура:
+    weather-app/                 → git база (НЕ трогаем)
+    weather-app-main/            → ЧИСТАЯ (production)
+    weather-app-experiment/      → ГРЯЗНАЯ (обучение)
+
+
+🧪 ШАГ 4 — работаем в эксперименте
+    cd ../weather-app-experiment
+    npm install
+    npm run dev
+
+
+
+🧼 ШАГ 5 — чистая версия (для build)
+    cd ../weather-app-main
+    npm install
+
+
+🏗️ ШАГ 6 — build (production)
+Vue:
+    npm run build
+
+
+React:
+    npm run build
+
+
+📦 результат:
+
+    Vue → dist/
+    React → build/
+
+
+🌍 ШАГ 7 — деплой чистой версии
+Выбираем самый простой вариант:
+
+    🥇 Vercel (рекомендую для React)
+    или
+    🥈 Netlify (идеально для Vue)
+
+
+🚀 Вариант A — Vercel (React проще всего)
+зайди на Vercel
+подключи GitHub репозиторий
+выбери weather-app
+build command:
+    npm run build
+output:
+    build
+
+
+🚀 Вариант B — Netlify (Vue/React)
+подключаешь репозиторий
+настройки:
+Vue:
+    build command: npm run build
+    publish folder: dist
+React:
+    publish folder: build
+
+🔄 ШАГ 8 — обновление проекта (важно)
+
+Когда ты что-то изменил в эксперименте:
+
+    cd ../weather-app-experiment
+    git add .
+    git commit -m "new feature"
+
+Перенос в production:
+
+    git checkout main
+    git merge experiment
+
+
+🔁 Полный цикл работы
+🟡 разработка
+    weather-app-experiment
+🟢 прод версия
+    weather-app-main
+🔵 деплой
+    build → Vercel / Netlify
+
+
+⚠️ ВАЖНО (не пропускай)
+
+❌ НЕ делай копии папок
+❌ НЕ деплой из experiment
+❌ НЕ смешивай node_modules между папками
